@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
   - scripts/*
+  - e2e
 
 # 모든 패키지가 같은 버전을 쓰도록 버전을 한곳에서 관리한다.
 # 각 package.json 에서는 "catalog:" 로 참조한다.
@@ -15,3 +16,9 @@ catalog:
   # typescript-eslint 8.x 가 TypeScript < 6.1 까지만 지원한다.
   typescript: ~6.0.3
   '@types/node': 24.19.2
+  oidc-client-ts: ^3.5.0
+  react-oidc-context: ^3.3.1
+  # react-router 8 은 React 19 전용이라 React 18 을 지원하는 7 을 쓴다.
+  react-router: ^7.18.7
+  '@playwright/test': 1.65.1
+  vitest: ^5.1.2

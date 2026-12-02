@@ -41,5 +41,55 @@ jobs:
       - name: 타입 검사 (tsc)
         run: pnpm typecheck
 
+      - name: 단위 테스트 (Vitest)
+        run: pnpm test
+
       - name: 빌드 (Vite)
         run: pnpm build
+
+  e2e:
+    name: E2E (Keycloak + Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: 의존성 설치
+        run: pnpm install --frozen-lockfile
+
+      # CI 에는 비밀값이 필요 없다: 예시 값으로 .env 를 만들고 Google 로그인은 비워 둔다
+      - name: .env 준비
+        run: cp .env.example .env
+
+      - name: 인증 환경 실행 (PostgreSQL · Keycloak · Mailpit)
+        run: pnpm kc:up
+
+      - name: 테스트 데이터 넣기
+        run: pnpm seed
+
+      - name: Playwright 브라우저 설치
+        run: pnpm --filter @moveid/e2e exec playwright install --with-deps chromium
+
+      - name: E2E 실행
+        run: pnpm test:e2e
+
+      - name: 실패 시 리포트·Keycloak 로그 보관
+        if: failure()
+        run: docker compose logs keycloak > e2e/keycloak.log 2>&1 || true
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: e2e-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+            e2e/keycloak.log
+          retention-days: 7

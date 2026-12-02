@@ -7,6 +7,13 @@ Keycloak 기반 OAuth 2.0 / OpenID Connect 위에 고객용 계정 관리(Front 
 
 🚧 개발 중입니다. 인증 흐름도와 시연 영상은 완성 후 추가합니다.
 
+## SSO 시연
+
+1. http://localhost:5175 (MoveID Ride) → **MoveID로 로그인** → `user@moveid.local` / `User1234!`
+2. Ride 홈에서 **MoveID Charge 바로가기** → 권한 동의(처음 한 번) 후 **로그인 화면 없이** Charge 홈
+   - 홈의 "로그인 방식"에 `SSO — 이미 로그인된 MoveID 세션으로 통과` 가 표시된다 (ID 토큰 `acr` 클레임 `0`)
+3. 두 서비스를 각각 탭으로 열어 둔 채 한쪽에서 **로그아웃** → 다른 탭도 몇 초 안에 로그아웃 안내와 함께 시작 화면으로
+
 ## 실행 방법
 
 필요한 것: Node 24 이상, pnpm, Docker Desktop
