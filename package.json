@@ -15,9 +15,11 @@
     "seed": "pnpm --filter @moveid/seed seed",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present test",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:e2e": "pnpm --filter @moveid/e2e e2e"
   },
   "devDependencies": {
     "@moveid/config": "workspace:*",

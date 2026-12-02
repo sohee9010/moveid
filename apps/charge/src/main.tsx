@@ -1,13 +1,10 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { renderDemoApp } from '@moveid/demo';
 
-import { App } from './App.tsx';
-
-const root = document.getElementById('root');
-if (!root) throw new Error('#root 요소를 찾을 수 없습니다.');
-
-createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+renderDemoApp({
+  app: 'charge',
+  name: 'MoveID Charge',
+  tagline: '근처 충전소를 찾고 바로 충전해요',
+  emoji: '⚡',
+  accent: '#0e8a43',
+  other: { app: 'ride', name: 'MoveID Ride' },
+});

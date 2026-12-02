@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@moveid/demo": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
